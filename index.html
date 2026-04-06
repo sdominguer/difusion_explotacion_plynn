@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Difusión y Explotación I+D+i | PLYNN</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A3365;
+    --cyan: #0FBAE3;
+    --yellow: #FFBB00;
+    --red: #FF4343;
+    --mid-blue: #61809F;
+    --white: #ffffff;
+    --light-bg: #f4f7fc;
+    --border: #dde6f0;
+    --text-dark: #1A2A45;
+    --text-mid: #4a5e7a;
+    --success: #27ae60;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--light-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    background: var(--cyan);
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40px;
+    width: 200px; height: 200px;
+    background: var(--yellow);
+    border-radius: 50%;
+    opacity: 0.10;
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 32px 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .logo-badge {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .logo-symbol {
+    height: 38px;
+    display: flex;
+    align-items: center;
+  }
+  .logo-symbol svg { height: 38px; width: auto; }
+  .logo-sub {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .header-tag {
+    display: inline-block;
+    background: var(--cyan);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .header h1 span { color: var(--cyan); }
+  .header-desc {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  /* ── CONTEXT CARDS ── */
+  .context-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 32px 0;
+  }
+  .context-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .context-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px;
+    border-left: 5px solid var(--cyan);
+    box-shadow: 0 2px 16px rgba(26,51,101,0.07);
+  }
+  .context-card.yellow { border-left-color: var(--yellow); }
+  .context-card h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .context-card h3 .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    flex-shrink: 0;
+  }
+  .context-card.yellow h3 .dot { background: var(--yellow); }
+  .context-card p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+  .benefit-list {
+    list-style: none;
+    margin-top: 4px;
+  }
+  .benefit-list li {
+    font-size: 13px;
+    color: var(--text-mid);
+    padding: 5px 0;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .benefit-list li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  .context-card.yellow .benefit-list li::before { color: var(--yellow); }
+
+  /* ── ALERT INFO ── */
+  .alert-info {
+    background: linear-gradient(135deg, #e8f7fd 0%, #f0faff 100%);
+    border: 1.5px solid var(--cyan);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 36px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .alert-info .icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .alert-info p { font-size: 13px; color: var(--navy); line-height: 1.6; font-weight: 500; }
+  .alert-info strong { color: var(--cyan); }
+
+  /* ── MAIN FORM ── */
+  .main-content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 32px 60px;
+  }
+
+  .section-block {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 2px 20px rgba(26,51,101,0.07);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--navy);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .section-header:hover { background: #152a55; }
+  .section-num {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .section-num.yellow-bg { background: var(--yellow); }
+  .section-title-wrap { flex: 1; }
+  .section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .section-subtitle {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+  .section-chevron {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    transition: transform 0.3s;
+  }
+  .section-chevron.open { transform: rotate(180deg); }
+
+  .section-body {
+    padding: 28px;
+    display: none;
+  }
+  .section-body.open { display: block; }
+
+  /* ── FIELDS ── */
+  .field-group {
+    margin-bottom: 22px;
+  }
+  .field-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .field-hint {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--mid-blue);
+    text-transform: none;
+    letter-spacing: 0;
+    display: block;
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+  textarea, input[type="text"], input[type="number"] {
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: var(--text-dark);
+    background: var(--light-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: vertical;
+    outline: none;
+  }
+  textarea:focus, input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(15,186,227,0.12);
+  }
+  textarea { min-height: 90px; }
+
+  /* Toggle yes/no */
+  .toggle-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .toggle-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .toggle-btn:hover { border-color: var(--cyan); color: var(--navy); }
+  .toggle-btn.active-yes {
+    border-color: var(--cyan);
+    background: var(--cyan);
+    color: var(--white);
+  }
+  .toggle-btn.active-no {
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--white);
+  }
+
+  /* Checkbox list */
+  .check-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-mid);
+    background: var(--white);
+  }
+  .check-item:hover { border-color: var(--cyan); color: var(--navy); }
+  .check-item.checked {
+    border-color: var(--cyan);
+    background: rgba(15,186,227,0.08);
+    color: var(--navy);
+  }
+  .check-item .cb {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .check-item.checked .cb {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: white;
+    font-size: 11px;
+  }
+
+  /* Radio for explotación */
+  .radio-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .radio-card {
+    padding: 16px 20px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .radio-card:hover { border-color: var(--cyan); }
+  .radio-card.selected {
+    border-color: var(--navy);
+    background: rgba(26,51,101,0.04);
+  }
+  .radio-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .radio-dot {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .radio-card.selected .radio-dot {
+    border-color: var(--navy);
+    background: var(--navy);
+  }
+  .radio-card.selected .radio-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+  }
+  .radio-card-desc {
+    font-size: 12px;
+    color: var(--text-mid);
+    margin-top: 6px;
+    margin-left: 28px;
+    line-height: 1.5;
+  }
+
+  /* Budget row */
+  .budget-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 20px 28px;
+    box-shadow: 0 2px 16px rgba(26,51,101,0.07);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .progress-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--navy));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-pct {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--cyan);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* ── GENERATE BUTTON ── */
+  .btn-generate {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--navy) 0%, #0c2050 100%);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-generate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,51,101,0.3);
+  }
+  .btn-generate:active { transform: translateY(0); }
+
+  /* ── RESULTADO ── */
+  .resultado-wrap {
+    display: none;
+    margin-top: 32px;
+  }
+  .resultado-wrap.visible { display: block; }
+  .resultado-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #0e2855 100%);
+    border-radius: 20px 20px 0 0;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .resultado-header h2 {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--white);
+  }
+  .resultado-header .badge {
+    background: var(--cyan);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .resultado-body {
+    background: var(--white);
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 24px rgba(26,51,101,0.10);
+    overflow: hidden;
+  }
+  .res-section {
+    border-bottom: 1px solid var(--border);
+    padding: 22px 28px;
+  }
+  .res-section:last-child { border-bottom: none; }
+  .res-section-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+  .res-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 13px;
+  }
+  .res-row:last-child { border-bottom: none; }
+  .res-key {
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .res-val {
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+  .res-tag {
+    display: inline-block;
+    background: rgba(15,186,227,0.12);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 2px;
+  }
+
+  /* Print / Download */
+  .btn-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .btn-secondary {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid var(--navy);
+    background: transparent;
+    color: var(--navy);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-secondary:hover { background: var(--navy); color: white; }
+  .btn-primary {
+    flex: 1;
+    padding: 14px;
+    border: 2px solid var(--cyan);
+    background: var(--cyan);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: #0da8cf; border-color: #0da8cf; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 24px 0;
+  }
+
+  /* Alert patente */
+  .alert-warn {
+    background: #fff8e1;
+    border: 1.5px solid var(--yellow);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: #7a5c00;
+    line-height: 1.6;
+    margin-top: 10px;
+    display: none;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-warn.visible { display: flex; }
+
+  /* Conditional section */
+  .conditional { display: none; }
+  .conditional.show { display: block; }
+
+  /* Otro input dentro de check-item */
+  .otro-item { gap: 10px; }
+  .otro-input {
+    flex: 1;
+    min-width: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dark);
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    border-radius: 0;
+    padding: 2px 4px;
+    outline: none;
+    transition: border-color 0.2s;
+    min-height: auto;
+    resize: none;
+  }
+  .otro-input:focus { border-bottom-color: var(--cyan); box-shadow: none; }
+  .check-item.checked .otro-input { border-bottom-color: var(--cyan); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 11px;
+    color: var(--mid-blue);
+    font-weight: 500;
+  }
+  .footer strong { color: var(--navy); }
+
+  @media (max-width: 640px) {
+    .context-grid { grid-template-columns: 1fr; }
+    .check-list { grid-template-columns: 1fr; }
+    .budget-row { grid-template-columns: 1fr; }
+    .header h1 { font-size: 22px; }
+    .btn-actions { flex-direction: column; }
+    .res-row { grid-template-columns: 1fr; }
+    .header-inner, .context-section, .main-content { padding-left: 18px; padding-right: 18px; }
+  }
+
+  @media print {
+    .section-header { cursor: default; }
+    .section-body { display: block !important; }
+    .btn-generate, .btn-actions, .progress-wrap { display: none; }
+    .resultado-wrap { display: block !important; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-badge">
+      <div class="logo-symbol">
+        <svg viewBox="0 0 160 48" fill="none" xmlns="http://www.w3.org/2000/svg" height="38">
+          <rect x="4" y="18" width="13" height="26" rx="6.5" fill="#0FBAE3"/>
+          <rect x="20" y="10" width="13" height="34" rx="6.5" fill="#FFBB00"/>
+          <circle cx="26.5" cy="5" r="5" fill="#FFBB00"/>
+          <text x="44" y="35" font-family="Montserrat, sans-serif" font-weight="800" font-size="26" fill="white" letter-spacing="-0.5">plynn</text>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-sub">Innovar nunca fue tan fácil</div>
+      </div>
+    </div>
+    <div class="header-tag">🚀 Herramienta SGi · Módulo de Resultados</div>
+    <h1>Plan de Difusión y<br><span>Explotación de I+D+i</span></h1>
+    <p class="header-desc">Diseña el plan para comunicar y comercializar los resultados de tus proyectos de innovación. Convierte tus ideas en innovación rentable.</p>
+  </div>
+</header>
+
+<!-- CONTEXT CARDS -->
+<div class="context-section">
+  <div class="context-grid">
+    <div class="context-card">
+      <h3><span class="dot"></span>¿Qué es este plan?</h3>
+      <p>Es el plan de <strong>comunicación y comercialización</strong> de las innovaciones que salen de tus proyectos de I+D+i. Tiene dos partes clave:</p>
+      <ul class="benefit-list" style="margin-top:10px;">
+        <li><strong>Difusión:</strong> comunicar la innovación a tus audiencias clave.</li>
+        <li><strong>Explotación:</strong> definir la mejor forma de comercializarla y recuperar la inversión.</li>
+      </ul>
+    </div>
+    <div class="context-card yellow">
+      <h3><span class="dot"></span>Beneficios para tu empresa</h3>
+      <ul class="benefit-list">
+        <li>Mayor impacto y visibilidad de tus innovaciones.</li>
+        <li>Fortalece tu reputación y marca empleadora.</li>
+        <li>Tu equipo sabe qué se logró y cómo aprovecharlo.</li>
+        <li>Maximiza el retorno económico de la inversión en I+D+i.</li>
+        <li>Te posiciona como referente innovador en tu sector.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert-info">
+    <div class="icon">⚠️</div>
+    <p><strong>Antes de difundir:</strong> si estás interesado en patentar tu innovación, <strong>no puedes divulgar nada del proyecto hasta haber iniciado el proceso de la patente.</strong> Define primero tu estrategia de propiedad intelectual.</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <span class="progress-label">Progreso del plan</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-pct" id="progressPct">0%</span>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="main-content">
+
+  <!-- BLOQUE 0: Datos del proyecto -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-num">📋</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Datos del Proyecto de I+D+i</div>
+        <div class="section-subtitle">Información básica de tu proyecto de innovación</div>
+      </div>
+      <div class="section-chevron open">▼</div>
+    </div>
+    <div class="section-body open">
+      <div class="field-group">
+        <label class="field-label">Nombre de la empresa
+          <span class="field-hint">Razón social o nombre comercial</span>
+        </label>
+        <input type="text" id="empresa" placeholder="Ej: Empresa XYZ S.A.S." oninput="updateProgress()">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Nombre del proyecto de I+D+i
+          <span class="field-hint">¿Cómo se llama la innovación o proyecto?</span>
+        </label>
+        <input type="text" id="proyecto" placeholder="Ej: Plataforma digital de gestión de residuos" oninput="updateProgress()">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Tipo de resultado de la innovación
+          <span class="field-hint">¿Qué tipo de resultado genera este proyecto?</span>
+        </label>
+        <div class="check-list" id="tipoResultado">
+          <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Nuevo producto</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Nuevo servicio</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Nuevo proceso</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Nuevo modelo de negocio</div>
+          <div class="check-item otro-item" style="grid-column:1/-1" onclick="toggleCheckOtro(this)"><div class="cb"></div><span style="white-space:nowrap">Otro:</span><input class="otro-input" type="text" placeholder="Especifica el tipo de resultado..." onclick="event.stopPropagation()" oninput="updateProgress()"></div>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Describe brevemente la innovación
+          <span class="field-hint">¿Qué reto soluciona? ¿Cuál es su impacto económico, social o ambiental?</span>
+        </label>
+        <textarea id="descripcion" placeholder="Ej: Desarrollamos una plataforma que permite a las pymes gestionar sus residuos de manera eficiente, reduciendo costos operativos en un 30% y disminuyendo el impacto ambiental..." oninput="updateProgress()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 1: PROPIEDAD INTELECTUAL -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-num">🔒</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Propiedad Intelectual</div>
+        <div class="section-subtitle">Paso previo obligatorio antes de difundir o explotar</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="field-group">
+        <label class="field-label">¿Vas a patentar tu innovación?</label>
+        <div class="toggle-group">
+          <button class="toggle-btn" onclick="handleToggle(this, 'patente', 'si')">✅ Sí, voy a patentar</button>
+          <button class="toggle-btn" onclick="handleToggle(this, 'patente', 'no')">❌ No voy a patentar</button>
+        </div>
+        <div class="alert-warn" id="alertPatente">
+          ⚠️ <div>Recuerda: <strong>no puedes divulgar ningún detalle del proyecto</strong> hasta que hayas iniciado formalmente el proceso de la patente. Contacta a un experto en propiedad industrial antes de comunicar cualquier avance.</div>
+        </div>
+      </div>
+      <div class="field-group conditional" id="condPatente">
+        <label class="field-label">Describe tu estrategia de propiedad intelectual
+          <span class="field-hint">Tipo de protección (patente, modelo de utilidad, marca, know-how), titularidad, ámbito de protección (nacional/internacional)</span>
+        </label>
+        <textarea id="propiedadIntelectual" placeholder="Ej: Solicitaremos patente de invención a nivel nacional ante la SIC. La titularidad es 100% de la empresa. El proceso iniciará en enero 2025..." oninput="updateProgress()"></textarea>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Si es innovación abierta: ¿tienen acuerdos con solvers o colaboradores?
+          <span class="field-hint">Describe los acuerdos de explotación pactados con actores externos</span>
+        </label>
+        <textarea id="acuerdosSolvers" placeholder="Ej: Trabajamos con la Universidad X como solver. Tenemos un convenio de confidencialidad firmado y un acuerdo de explotación conjunta..." oninput="updateProgress()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 2: PLAN DE DIFUSIÓN -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-num">📢</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Plan de Difusión</div>
+        <div class="section-subtitle">Cómo comunicarás tu innovación al mundo</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="field-group">
+        <label class="field-label">¿Realizarás un plan de difusión?</label>
+        <div class="toggle-group">
+          <button class="toggle-btn" onclick="handleToggle(this, 'difusion', 'si')">✅ Sí</button>
+          <button class="toggle-btn" onclick="handleToggle(this, 'difusion', 'no')">❌ No es necesario para este proyecto</button>
+        </div>
+      </div>
+
+      <div class="conditional" id="condDifusion">
+        <div class="divider"></div>
+
+        <div class="field-group">
+          <label class="field-label">¿Qué vas a contar? — El Mensaje
+            <span class="field-hint">Enfócate en: el reto que soluciona, impacto social/ambiental, diferencias frente a la competencia, logros y resultados del proyecto.</span>
+          </label>
+          <textarea id="mensaje" placeholder="Ej: Hemos desarrollado la primera plataforma colombiana que permite a las pymes industriales reducir sus residuos en un 30% con IA. A diferencia de las soluciones actuales, nuestra plataforma se integra en menos de 48 horas y no requiere inversión en hardware..." oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Público objetivo
+            <span class="field-hint">¿A quién va dirigida esta comunicación?</span>
+          </label>
+          <div class="check-list" id="publicoObj">
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Clientes actuales</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Clientes potenciales</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Inversores / financiadores</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Sector / mercado</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Equipo interno</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Competencia</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Instituciones / entidades</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Investigadores / academia</div>
+            <div class="check-item otro-item" style="grid-column:1/-1" onclick="toggleCheckOtro(this)"><div class="cb"></div><span style="white-space:nowrap">Otro:</span><input class="otro-input" type="text" placeholder="Especifica otro público objetivo..." onclick="event.stopPropagation()" oninput="updateProgress()"></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Canales de difusión
+            <span class="field-hint">Selecciona todos los canales que usarás</span>
+          </label>
+          <div class="check-list" id="canalesDif">
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Redes sociales</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Página web / blog</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Newsletter / email marketing</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Eventos y ferias</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Congresos / ponencias</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Revistas especializadas</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Notas / ruedas de prensa</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Webinars con clientes</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Workshops / talleres</div>
+            <div class="check-item" onclick="toggleCheck(this)"><div class="cb"></div>Publicaciones científicas</div>
+            <div class="check-item otro-item" style="grid-column:1/-1" onclick="toggleCheckOtro(this)"><div class="cb"></div><span style="white-space:nowrap">Otro:</span><input class="otro-input" type="text" placeholder="Especifica otro canal de difusión..." onclick="event.stopPropagation()" oninput="updateProgress()"></div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Diseño del contenido
+            <span class="field-hint">Describe el tipo de contenido que producirás: imágenes, vídeos, presentaciones, infografías, etc. Puedes agregar enlaces si los tienes.</span>
+          </label>
+          <textarea id="contenidoDif" placeholder="Ej: Produciremos 3 vídeos cortos para LinkedIn y Instagram mostrando el antes/después de la solución. Un informe técnico en PDF para inversores y un artículo para la revista del sector..." oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Evaluación y seguimiento — Indicadores
+            <span class="field-hint">¿Cómo medirás el éxito? Ej: número de publicaciones, alcance, leads generados, asistentes a eventos, artículos escritos, likes en redes, etc.</span>
+          </label>
+          <textarea id="indicadoresDif" placeholder="Ej: Alcanzar 10.000 personas en redes sociales en 3 meses. Publicar 2 artículos en revistas especializadas. Generar 50 leads cualificados a través de la campaña..." oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Presupuesto estimado de difusión</label>
+          <div class="budget-row">
+            <div>
+              <label class="field-label" style="font-size:11px; margin-bottom:6px;">Monto ($)</label>
+              <input type="number" id="presupuestoDif" placeholder="Ej: 5000000" oninput="updateProgress()">
+            </div>
+            <div>
+              <label class="field-label" style="font-size:11px; margin-bottom:6px;">Período</label>
+              <input type="text" id="periodoDif" placeholder="Ej: 6 meses · 2025" oninput="updateProgress()">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOQUE 3: PLAN DE EXPLOTACIÓN -->
+  <div class="section-block">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-num yellow-bg">💰</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Plan de Explotación de Resultados</div>
+        <div class="section-subtitle">Cómo comercializarás y rentabilizarás tu innovación</div>
+      </div>
+      <div class="section-chevron">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="field-group">
+        <label class="field-label">¿Realizarás un plan de explotación?</label>
+        <div class="toggle-group">
+          <button class="toggle-btn" onclick="handleToggle(this, 'explotacion', 'si')">✅ Sí</button>
+          <button class="toggle-btn" onclick="handleToggle(this, 'explotacion', 'no')">❌ No es necesario para este proyecto</button>
+        </div>
+      </div>
+
+      <div class="conditional" id="condExplotacion">
+        <div class="divider"></div>
+
+        <div class="field-group">
+          <div class="alert-info" style="margin-bottom:0; background: linear-gradient(135deg,#e8f7fd,#f0faff);">
+            <div class="icon">💡</div>
+            <p><strong>Importante:</strong> Para construir un Plan de Explotación sólido, es ideal contar previamente con un <strong>Plan de Negocios</strong> y un <strong>Plan de Marketing</strong> de tu innovación. El Plan de Explotación <em>complementa y parte de estos documentos</em>, añadiendo la estrategia de protección de resultados y las modalidades de comercialización. Si aún no los tienes, te recomendamos desarrollarlos en paralelo.</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">¿Cómo vas a explotar tus resultados?
+            <span class="field-hint">Selecciona la modalidad de explotación que más se ajusta a tu innovación</span>
+          </label>
+          <div class="radio-cards" id="modExplotacion">
+            <div class="radio-card" onclick="selectRadio(this, 'modExplotacion')">
+              <div class="radio-card-title"><div class="radio-dot"></div>🏢 Explotación directa (Innovación cerrada)</div>
+              <div class="radio-card-desc">La empresa explota sola y sin intermediarios la innovación. Tiene las capacidades para hacerlo internamente.</div>
+            </div>
+            <div class="radio-card" onclick="selectRadio(this, 'modExplotacion')">
+              <div class="radio-card-title"><div class="radio-dot"></div>📄 Licencia (Acuerdo con tercero · Revocable)</div>
+              <div class="radio-card-desc">La empresa es dueña de la patente y concede los derechos de explotación a un tercero a cambio de un canon o royalty.</div>
+            </div>
+            <div class="radio-card" onclick="selectRadio(this, 'modExplotacion')">
+              <div class="radio-card-title"><div class="radio-dot"></div>🔄 Cesión (Venta definitiva · Irrevocable)</div>
+              <div class="radio-card-desc">Venta o transferencia de la patente de manera definitiva e irrevocable a un tercero.</div>
+            </div>
+            <div class="radio-card" onclick="selectRadio(this, 'modExplotacion')">
+              <div class="radio-card-title"><div class="radio-dot"></div>🚀 Emprendimiento / Intraemprendimiento (Spin-off / Start-up)</div>
+              <div class="radio-card-desc">Desarrollar nuevos negocios a partir de los resultados del proyecto de I+D+i, ya sea de forma cerrada o abierta.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Describe cómo implementarás esta forma de explotación
+            <span class="field-hint">Explica el plan concreto: mercado objetivo, estrategia de precio, cobertura geográfica, ventaja frente a competidores, estructura de costes y proyección de rentabilidad.</span>
+          </label>
+          <textarea id="descExplotacion" placeholder="Ej: Comercializaremos el producto directamente a pymes del sector manufacturero en Antioquia y la región Caribe. Precio de lanzamiento: $X/mes. Nuestras ventajas competitivas son... Proyectamos recuperar la inversión en 18 meses..." oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Normativas, regulaciones y riesgos a considerar
+            <span class="field-hint">¿Qué regulaciones aplican? ¿Cuáles son los principales riesgos de la explotación?</span>
+          </label>
+          <textarea id="riesgos" placeholder="Ej: Cumplimiento con la Superintendencia de Industria y Comercio para el registro de la marca. Riesgo de imitación por parte de competidores, mitigado mediante patente..." oninput="updateProgress()"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Si es nuevo producto: ¿está definida la fase de producción?
+            <span class="field-hint">Analiza la viabilidad de producción para abastecer el mercado (solo para innovaciones de producto)</span>
+          </label>
+          <textarea id="produccion" placeholder="Ej: Actualmente contamos con prototipo validado. Para la fase de producción trabajaremos con el fabricante Z, con capacidad de producir X unidades mensuales..." oninput="updateProgress()"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN GENERAR -->
+  <button class="btn-generate" onclick="generarPlan()">
+    ⚡ Generar mi Plan de Difusión y Explotación
+  </button>
+
+  <!-- RESULTADO -->
+  <div class="resultado-wrap" id="resultadoWrap">
+    <div class="resultado-header">
+      <h2>📄 Plan de Difusión y Explotación I+D+i</h2>
+      <span class="badge" id="badgeEmpresa">PLYNN</span>
+    </div>
+    <div class="resultado-body" id="resultadoBody">
+    </div>
+    <div class="btn-actions">
+      <button class="btn-secondary" onclick="window.print()">🖨️ Imprimir</button>
+      <button class="btn-primary" onclick="copiarPlan()">📋 Copiar plan</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Herramienta desarrollada por <strong>PLYNN</strong> · Sistema de Gestión de la I+D+i (SGi) · <strong>Innovar nunca fue tan fácil</strong>
+</div>
+
+<script>
+  // State
+  var state = {
+    patente: null,
+    difusion: null,
+    explotacion: null
+  };
+
+  function toggleSection(header) {
+    var body = header.nextElementSibling;
+    var chevron = header.querySelector('.section-chevron');
+    body.classList.toggle('open');
+    chevron.classList.toggle('open');
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    var cb = el.querySelector('.cb');
+    if (el.classList.contains('checked')) {
+      cb.textContent = '\u2713';
+    } else {
+      cb.textContent = '';
+    }
+    updateProgress();
+  }
+
+  /* FIX: Función toggleCheckOtro que faltaba en el código original */
+  function toggleCheckOtro(el) {
+    el.classList.toggle('checked');
+    var cb = el.querySelector('.cb');
+    if (el.classList.contains('checked')) {
+      cb.textContent = '\u2713';
+      var input = el.querySelector('.otro-input');
+      if (input) {
+        setTimeout(function() { input.focus(); }, 50);
+      }
+    } else {
+      cb.textContent = '';
+    }
+    updateProgress();
+  }
+
+  function handleToggle(btn, field, val) {
+    var parent = btn.parentElement;
+    var buttons = parent.querySelectorAll('.toggle-btn');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.remove('active-yes', 'active-no');
+    }
+    state[field] = val;
+    btn.classList.add(val === 'si' ? 'active-yes' : 'active-no');
+
+    if (field === 'patente') {
+      var alertEl = document.getElementById('alertPatente');
+      var condEl = document.getElementById('condPatente');
+      if (val === 'si') {
+        alertEl.classList.add('visible');
+        condEl.classList.add('show');
+      } else {
+        alertEl.classList.remove('visible');
+        condEl.classList.remove('show');
+      }
+    }
+    if (field === 'difusion') {
+      var condDif = document.getElementById('condDifusion');
+      if (val === 'si') {
+        condDif.classList.add('show');
+      } else {
+        condDif.classList.remove('show');
+      }
+    }
+    if (field === 'explotacion') {
+      var condExp = document.getElementById('condExplotacion');
+      if (val === 'si') {
+        condExp.classList.add('show');
+      } else {
+        condExp.classList.remove('show');
+      }
+    }
+    updateProgress();
+  }
+
+  function selectRadio(card, groupId) {
+    var cards = document.querySelectorAll('#' + groupId + ' .radio-card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.remove('selected');
+    }
+    card.classList.add('selected');
+    updateProgress();
+  }
+
+  /* FIX: getChecked ahora maneja correctamente los items "Otro:" con input */
+  function getChecked(groupId) {
+    var items = document.querySelectorAll('#' + groupId + ' .check-item.checked');
+    var result = [];
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      var input = el.querySelector('.otro-input');
+      if (input) {
+        var val = input.value.trim();
+        result.push(val ? 'Otro: ' + val : 'Otro');
+      } else {
+        var cb = el.querySelector('.cb');
+        var text = el.textContent.trim();
+        if (cb && cb.textContent) {
+          text = text.replace(cb.textContent, '').trim();
+        }
+        if (text) {
+          result.push(text);
+        }
+      }
+    }
+    return result;
+  }
+
+  function getSelectedRadio(groupId) {
+    var sel = document.querySelector('#' + groupId + ' .radio-card.selected');
+    if (!sel) return null;
+    var titleEl = sel.querySelector('.radio-card-title');
+    return titleEl ? titleEl.textContent.trim() : null;
+  }
+
+  /* FIX: updateProgress reescrito con lógica correcta (el original tenía un filtro roto) */
+  function updateProgress() {
+    var filled = 0;
+    var total = 6;
+
+    if (document.getElementById('empresa').value.trim() !== '') filled++;
+    if (document.getElementById('proyecto').value.trim() !== '') filled++;
+    if (document.getElementById('descripcion').value.trim() !== '') filled++;
+    if (state.patente !== null) filled++;
+    if (state.difusion !== null) filled++;
+    if (state.explotacion !== null) filled++;
+
+    var pct = Math.min(100, Math.round((filled / total) * 100));
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  /* FIX: Agregada función escapeHtml para prevenir inyección XSS */
+  function escapeHtml(text) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(text));
+    return div.innerHTML;
+  }
+
+  function generarPlan() {
+    var empresa = document.getElementById('empresa').value || '(Sin nombre)';
+    var proyecto = document.getElementById('proyecto').value || '(Sin nombre)';
+    var descripcion = document.getElementById('descripcion').value || '\u2014';
+    var tiposResultado = getChecked('tipoResultado');
+    var propiedadIntelectual = document.getElementById('propiedadIntelectual').value || '\u2014';
+    var acuerdosSolvers = document.getElementById('acuerdosSolvers').value || '\u2014';
+    var mensaje = document.getElementById('mensaje').value || '\u2014';
+    var publicos = getChecked('publicoObj');
+    var canales = getChecked('canalesDif');
+    var contenidoDif = document.getElementById('contenidoDif').value || '\u2014';
+    var indicadoresDif = document.getElementById('indicadoresDif').value || '\u2014';
+    var presupuestoDif = document.getElementById('presupuestoDif').value;
+    var periodoDif = document.getElementById('periodoDif').value;
+    var modExplotacion = getSelectedRadio('modExplotacion');
+    var descExplotacion = document.getElementById('descExplotacion').value || '\u2014';
+    var riesgos = document.getElementById('riesgos').value || '\u2014';
+    var produccion = document.getElementById('produccion').value || '\u2014';
+
+    document.getElementById('badgeEmpresa').textContent = empresa;
+
+    var html = '';
+
+    // Datos generales
+    html += resSection('Datos Generales del Proyecto', [
+      ['Empresa', escapeHtml(empresa)],
+      ['Proyecto de I+D+i', escapeHtml(proyecto)],
+      ['Tipo de resultado', tiposResultado.length ? tiposResultado.map(function(t) { return '<span class="res-tag">' + escapeHtml(t) + '</span>'; }).join('') : '\u2014'],
+      ['Descripci\u00f3n de la innovaci\u00f3n', escapeHtml(descripcion)]
+    ]);
+
+    // Propiedad intelectual
+    var piRows = [
+      ['\u00bfVa a patentar?', state.patente === 'si' ? '\u2705 S\u00ed' : state.patente === 'no' ? '\u274c No' : '\u2014']
+    ];
+    if (state.patente === 'si') {
+      piRows.push(['Estrategia de PI', escapeHtml(propiedadIntelectual)]);
+    }
+    piRows.push(['Acuerdos con solvers', escapeHtml(acuerdosSolvers)]);
+    html += resSection('Propiedad Intelectual', piRows);
+
+    // Difusión
+    if (state.difusion === 'si') {
+      html += resSection('Plan de Difusi\u00f3n', [
+        ['\u00bfRealiza difusi\u00f3n?', '\u2705 S\u00ed'],
+        ['Mensaje clave', escapeHtml(mensaje)],
+        ['P\u00fablico objetivo', publicos.length ? publicos.map(function(p) { return '<span class="res-tag">' + escapeHtml(p) + '</span>'; }).join('') : '\u2014'],
+        ['Canales de difusi\u00f3n', canales.length ? canales.map(function(c) { return '<span class="res-tag">' + escapeHtml(c) + '</span>'; }).join('') : '\u2014'],
+        ['Dise\u00f1o del contenido', escapeHtml(contenidoDif)],
+        ['Indicadores de seguimiento', escapeHtml(indicadoresDif)],
+        ['Presupuesto', presupuestoDif ? '$' + escapeHtml(presupuestoDif) + ' \u00b7 ' + escapeHtml(periodoDif || '') : '\u2014']
+      ]);
+    } else if (state.difusion === 'no') {
+      html += resSection('Plan de Difusi\u00f3n', [
+        ['\u00bfRealiza difusi\u00f3n?', '\u274c No es necesario para este proyecto']
+      ]);
+    } else {
+      html += resSection('Plan de Difusi\u00f3n', [['Estado', '\u26a0\ufe0f No respondido']]);
+    }
+
+    // Explotación — FIX: eliminada referencia huérfana a state.planNegocio
+    if (state.explotacion === 'si') {
+      html += resSection('Plan de Explotaci\u00f3n de Resultados', [
+        ['\u00bfRealiza explotaci\u00f3n?', '\u2705 S\u00ed'],
+        ['Modalidad de explotaci\u00f3n', modExplotacion ? escapeHtml(modExplotacion) : '\u2014'],
+        ['Plan de implementaci\u00f3n', escapeHtml(descExplotacion)],
+        ['Normativas y riesgos', escapeHtml(riesgos)],
+        ['Fase de producci\u00f3n', escapeHtml(produccion)]
+      ]);
+    } else if (state.explotacion === 'no') {
+      html += resSection('Plan de Explotaci\u00f3n de Resultados', [
+        ['\u00bfRealiza explotaci\u00f3n?', '\u274c No es necesario para este proyecto']
+      ]);
+    } else {
+      html += resSection('Plan de Explotaci\u00f3n de Resultados', [['Estado', '\u26a0\ufe0f No respondido']]);
+    }
+
+    document.getElementById('resultadoBody').innerHTML = html;
+    var wrap = document.getElementById('resultadoWrap');
+    wrap.classList.add('visible');
+    setTimeout(function() { wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressPct').textContent = '100%';
+  }
+
+  function resSection(title, rows) {
+    var html = '<div class="res-section"><div class="res-section-title">' + title + '</div>';
+    for (var i = 0; i < rows.length; i++) {
+      html += '<div class="res-row"><div class="res-key">' + rows[i][0] + '</div><div class="res-val">' + rows[i][1] + '</div></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function copiarPlan() {
+    var body = document.getElementById('resultadoBody');
+    var text = body.innerText;
+    navigator.clipboard.writeText(text).then(function() {
+      var btn = document.querySelector('.btn-primary');
+      btn.textContent = '\u2705 \u00a1Copiado!';
+      setTimeout(function() { btn.innerHTML = '\ud83d\udccb Copiar plan'; }, 2000);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', updateProgress);
+</script>
+</body>
+</html>
